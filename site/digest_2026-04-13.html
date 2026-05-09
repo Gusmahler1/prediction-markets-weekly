@@ -7,7 +7,7 @@
 <style>
     body { font-family: Georgia, serif; max-width: 680px; margin: 40px auto; padding: 0 20px; color: #1a1a1a; line-height: 1.75; }
     /* Edit mode toolbar */
-    #pmw-toolbar { position: fixed; top: 16px; right: 16px; z-index: 9999; display: flex; gap: 8px; font-family: -apple-system, sans-serif; }
+    #pmw-toolbar { position: fixed; top: 16px; right: 16px; z-index: 9999; display: none; gap: 8px; font-family: -apple-system, sans-serif; }
     #pmw-toolbar button { padding: 6px 14px; border-radius: 5px; border: none; cursor: pointer; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.03em; }
     #pmw-edit-btn { background: #1a1a1a; color: #fff; }
     #pmw-edit-btn.active { background: #c0392b; }
@@ -306,6 +306,14 @@
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('pmwModal').classList.remove('open');});
 })();
+</script>
+
+
+<script>
+// Show edit toolbar only when ?edit is in the URL
+if (new URLSearchParams(window.location.search).has('edit')) {
+  document.getElementById('pmw-toolbar').style.display = 'flex';
+}
 </script>
 
 </body>
