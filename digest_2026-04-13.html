@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prediction Markets Weekly — April 13, 2026</title>
+  <style>
+    body { font-family: Georgia, serif; max-width: 680px; margin: 40px auto; padding: 0 20px; color: #1a1a1a; line-height: 1.75; }
+    #pmw-toolbar { position: fixed; top: 16px; right: 16px; z-index: 9999; display: flex; gap: 8px; font-family: -apple-system, sans-serif; }
+    #pmw-toolbar button { padding: 6px 14px; border-radius: 5px; border: none; cursor: pointer; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.03em; }
+    #pmw-edit-btn { background: #1a1a1a; color: #fff; }
+    #pmw-edit-btn.active { background: #c0392b; }
+    #pmw-save-btn { background: #1a7a3a; color: #fff; display: none; }
+    body.edit-mode [contenteditable] { outline: 1px dashed #4a7cdc; border-radius: 2px; }
+    body.edit-mode [contenteditable]:focus { outline: 2px solid #4a7cdc; background: #f7faff; }
+    h1 { font-size: 2rem; margin-bottom: 6px; margin-top: 0; }
+    .subtitle { font-size: 1.1rem; font-weight: 500; letter-spacing: 0.04em; color: #222; font-family: -apple-system, 'Helvetica Neue', sans-serif; border-bottom: 2px solid #1a1a1a; padding-bottom: 12px; margin-bottom: 0; margin-top: 6px; display: block; }
+    h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.06em; color: #444; margin-top: 40px; margin-bottom: 12px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+    h3 { font-size: 1rem; margin-bottom: 4px; margin-top: 24px; }
+    h4 { font-size: 0.92rem; font-weight: bold; font-style: normal; margin: 14px 0 4px 16px; color: #222; }
+    .date { font-size: 0.85rem; color: #888; margin-bottom: 28px; }
+    .item { margin-bottom: 28px; }
+    .item p { margin: 6px 0; }
+    .sub-item { margin: 10px 0 10px 20px; padding-left: 12px; border-left: 2px solid #ddd; }
+    .implication { background: #f0f4ff; border-left: 3px solid #4a7cdc; padding: 8px 12px; margin-top: 8px; font-size: 0.88rem; color: #333; }
+    .implication ul { margin: 4px 0; padding-left: 18px; }
+    .implication li { margin: 3px 0; }
+    a { color: #1a1a1a; }
+    .glance-list { margin: 0; padding-left: 20px; }
+    .glance-list li { margin: 4px 0; font-size: 0.95rem; }
+    .state-of-market { background: #f7f7f7; border: 1px solid #ddd; padding: 20px 24px; margin-top: 32px; border-radius: 4px; }
+    .state-section-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.07em; color: #888; margin: 0 0 8px; }
+    .scorecard-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 4px; }
+    .scorecard-table th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #888; font-weight: normal; text-align: left; padding: 4px 8px 8px 0; border-bottom: 1px solid #e0e0e0; }
+    .scorecard-table td { padding: 8px 8px 8px 0; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+    .scorecard-table tr:last-child td { border-bottom: none; }
+    .scorecard-front { font-weight: bold; color: #222; white-space: nowrap; }
+    .status-favorable { display: inline-block; background: #e8f8ec; color: #1a7a3a; font-size: 0.72rem; font-weight: bold; padding: 2px 7px; border-radius: 3px; white-space: nowrap; }
+    .status-neutral { display: inline-block; background: #f4f4f4; color: #555; font-size: 0.72rem; font-weight: bold; padding: 2px 7px; border-radius: 3px; white-space: nowrap; }
+    .status-hostile { display: inline-block; background: #fde8e8; color: #c0392b; font-size: 0.72rem; font-weight: bold; padding: 2px 7px; border-radius: 3px; white-space: nowrap; }
+    .scorecard-note { font-size: 0.8rem; color: #666; font-style: italic; }
+    .outlook-box { background: #f7f7f7; border: 1px solid #ddd; padding: 20px 24px; margin-top: 40px; border-radius: 4px; }
+    .outlook-box h2 { margin-top: 0; }
+  </style>
+</head>
+<body>
+
+<div id="pmw-toolbar">
+  <button id="pmw-edit-btn">Edit</button>
+  <button id="pmw-save-btn">Save HTML</button>
+</div>
+
+<h1>Prediction Markets Weekly</h1>
+<span class="subtitle">The Regulatory Fight</span>
+<div class="date">Week of April 13, 2026</div>
+
+<h2>This Week at a Glance</h2>
+<ul class="glance-list">
+  <li>CFTC Chair Selig testified before Congress, defending exclusive federal jurisdiction and warning that insider trading enforcement actions are imminent.</li>
+  <li>Ninth Circuit oral arguments signaled the panel may rule against platforms on the same preemption question the Third Circuit decided in their favor last week — raising the prospect of a circuit split.</li>
+  <li>Bernstein Research projected $1 trillion in annual trading volume by 2030, with sports contracts estimated at 60%+ of the current mix.</li>
+  <li>ANPRM comment period closes April 30 with over 800 submissions received.</li>
+</ul>
+
+<div class="state-of-market">
+  <h2 style="margin-top:0; border-bottom-color:#ccc;">State of the Market</h2>
+  <p class="state-section-label">Regulatory Scorecard</p>
+  <table class="scorecard-table">
+    <thead>
+      <tr>
+        <th style="width:22%">Front</th>
+        <th style="width:20%">Status</th>
+        <th>Note</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="scorecard-front">CFTC / Federal</td>
+        <td><span class="status-favorable">FAVORABLE</span></td>
+        <td class="scorecard-note">Chair testified, reaffirmed exclusive jurisdiction; enforcement rhetoric signals charges imminent</td>
+      </tr>
+      <tr>
+        <td class="scorecard-front">Congress</td>
+        <td><span class="status-hostile">HOSTILE</span></td>
+        <td class="scorecard-note">Three bills pending; Selig testimony was oversight, not pro-industry legislation</td>
+      </tr>
+      <tr>
+        <td class="scorecard-front">State Enforcement</td>
+        <td><span class="status-hostile">HOSTILE</span></td>
+        <td class="scorecard-note">AZ blocked by TRO; CT and IL ongoing; MN felony bill advancing through committee</td>
+      </tr>
+      <tr>
+        <td class="scorecard-front">Federal Courts</td>
+        <td><span class="status-neutral">NEUTRAL</span></td>
+        <td class="scorecard-note">Third Circuit favorable; Ninth Circuit signals adverse ruling — circuit split increasingly likely</td>
+      </tr>
+      <tr>
+        <td class="scorecard-front">Market Integrity</td>
+        <td><span class="status-neutral">NEUTRAL</span></td>
+        <td class="scorecard-note">No reported incidents; Selig's enforcement warning suggests criminal charges in pipeline</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Federal Regulation &amp; CFTC</h2>
+
+<div class="item">
+  <h3>CFTC Chair defends exclusive jurisdiction before Congress</h3>
+  <p>CFTC Chair Selig appeared before the House Agriculture Committee to defend the agency's exclusive jurisdiction over prediction markets. He characterized state enforcement actions as unconstitutional, reaffirmed the CFTC framework as the governing authority, and was direct on market integrity: <em>"I want to be crystal clear to anyone who engages in fraud, manipulation or insider trading in any of our markets: we will find you, and the full force of the law will come to bear."</em></p>
+  <p>Committee members pressed Selig on whether ANPRM rulemaking would address the specific contract types targeted in pending congressional bills. No firm commitments emerged.</p>
+  <div class="implication"><strong>Industry implication:</strong>
+    <ul>
+      <li>Federal executive branch continues defending the industry against state encroachment — but congressional oversight, not industry-friendly legislation, is the posture.</li>
+      <li>Selig's enforcement rhetoric will carry weight if the Ninth Circuit rules against platforms and the resulting circuit split requires Supreme Court resolution.</li>
+      <li>The absence of commitments on specific contract types signals the CFTC is keeping rulemaking options open rather than pre-committing to any outcome.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Federal Courts</h2>
+
+<div class="item">
+  <h3>Ninth Circuit panel signals skepticism toward platforms on preemption</h3>
+  <p>A three-judge Ninth Circuit panel heard oral arguments in the consolidated Nevada Gaming Control Board case, which consolidates challenges from Kalshi, NADEX, and Robinhood Derivatives. The case turns on the same CEA preemption question the Third Circuit decided in platforms' favor last week. Judges Ryan Nelson, Bridget Bade, and Kenneth Lee presided; Judge Nelson appeared particularly skeptical of the platforms' arguments. A ruling is expected within 60 to 120 days.</p>
+  <p>A decision against platforms would create a direct circuit split. Circuit splits of this magnitude typically trigger Supreme Court review, with resolution likely extending into 2027.</p>
+  <div class="implication"><strong>Industry implication:</strong>
+    <ul>
+      <li>Last week's Third Circuit win did not settle the preemption question nationally — the same argument may receive the opposite answer in the Ninth Circuit.</li>
+      <li>A SCOTUS petition would push final resolution into 2027, leaving platforms operating under legal uncertainty in large portions of the country for another year or more.</li>
+      <li>The Ninth Circuit's geographic scope — covering California, Nevada, and several western states — makes an adverse ruling particularly consequential for market reach.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Market &amp; Industry</h2>
+
+<div class="item">
+  <h3>Bernstein projects $1 trillion in annual volume by 2030</h3>
+  <p>Bernstein Research published a forecast projecting prediction market trading volume at $1 trillion annually by 2030 — roughly 80% compound annual growth from 2025 levels. The firm estimates 2026 volume at approximately $240 billion, a 370% increase year-over-year. Sports contracts are estimated to account for 60% or more of current volume. Regulatory and legislative uncertainty is identified as the primary downside risk to the projection.</p>
+  <div class="implication"><strong>Industry implication:</strong>
+    <ul>
+      <li>The market thesis is intact: if regulatory clarity emerges, the addressable market is genuinely large.</li>
+      <li>The timing creates an explicit tension — a $1 trillion projection arrives the same week the legal foundation shows its first real crack. Bullish fundamentals and deteriorating legal footing are now in direct conflict.</li>
+      <li>Sports contracts driving 60%+ of volume means any state-level ban strategy will concentrate on sports betting, where gaming commissions have established authority and are advancing restrictions.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="outlook-box">
+  <h2 style="margin-top:0;">Industry Outlook</h2>
+  <p>The narrative tension that will define the rest of this series is now explicit: a $1 trillion market thesis backed by real volume growth, but legal foundations showing the first signs of fracture. The Third Circuit win and the Bernstein forecast represent the optimistic read; the Ninth Circuit's skepticism is the corrective. If the Ninth Circuit rules against platforms, a Supreme Court petition becomes likely — and that process takes time the industry may not have before the ANPRM closes and enforcement actions begin. Chair Selig's warning was not rhetorical; the enforcement calendar is moving in parallel with the legal one. Both will resolve in the weeks ahead.</p>
+</div>
+
+<script>
+(function() {
+  var EDITABLE_SELECTORS = ['h1','h2','h3','h4','.subtitle','.date','.glance-list li','.item p','.implication li','.scorecard-note','.outlook-box p','.sub-item p','.state-section-label'];
+  var editMode = false;
+  function enableEdit() { editMode = true; document.body.classList.add('edit-mode'); document.getElementById('pmw-edit-btn').textContent = 'Stop Editing'; document.getElementById('pmw-edit-btn').classList.add('active'); document.getElementById('pmw-save-btn').style.display = ''; EDITABLE_SELECTORS.forEach(function(sel) { document.querySelectorAll(sel).forEach(function(el) { el.setAttribute('contenteditable', 'true'); }); }); }
+  function disableEdit() { editMode = false; document.body.classList.remove('edit-mode'); document.getElementById('pmw-edit-btn').textContent = 'Edit'; document.getElementById('pmw-edit-btn').classList.remove('active'); document.getElementById('pmw-save-btn').style.display = 'none'; EDITABLE_SELECTORS.forEach(function(sel) { document.querySelectorAll(sel).forEach(function(el) { el.removeAttribute('contenteditable'); }); }); }
+  function saveHTML() { disableEdit(); var html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML; var blob = new Blob([html], {type: 'text/html'}); var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'digest_2026-04-13.html'; a.click(); }
+  document.getElementById('pmw-edit-btn').addEventListener('click', function() { if (editMode) { disableEdit(); } else { enableEdit(); } });
+  document.getElementById('pmw-save-btn').addEventListener('click', saveHTML);
+})();
+</script>
+
+</body>
+</html>

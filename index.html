@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prediction Markets Weekly — March 23, 2026</title>
+  <style>
+    body { font-family: Georgia, serif; max-width: 680px; margin: 40px auto; padding: 0 20px; color: #1a1a1a; line-height: 1.75; }
+    /* Edit mode toolbar */
+    #pmw-toolbar { position: fixed; top: 16px; right: 16px; z-index: 9999; display: flex; gap: 8px; font-family: -apple-system, sans-serif; }
+    #pmw-toolbar button { padding: 6px 14px; border-radius: 5px; border: none; cursor: pointer; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.03em; }
+    #pmw-edit-btn { background: #1a1a1a; color: #fff; }
+    #pmw-edit-btn.active { background: #c0392b; }
+    #pmw-save-btn { background: #1a7a3a; color: #fff; display: none; }
+    body.edit-mode [contenteditable] { outline: 1px dashed #4a7cdc; border-radius: 2px; }
+    body.edit-mode [contenteditable]:focus { outline: 2px solid #4a7cdc; background: #f7faff; }
+    h1 { font-size: 1.5rem; border-bottom: 2px solid #1a1a1a; padding-bottom: 8px; margin-bottom: 4px; }
+    .subtitle { font-size: 0.95rem; color: #555; font-style: italic; margin-bottom: 4px; margin-top: 2px; }
+    h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.06em; color: #444; margin-top: 40px; margin-bottom: 12px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+    h3 { font-size: 1rem; margin-bottom: 4px; margin-top: 24px; }
+    h4 { font-size: 0.92rem; font-style: italic; font-weight: normal; margin: 14px 0 4px 16px; color: #222; }
+    .date { font-size: 0.85rem; color: #888; margin-bottom: 28px; }
+    .item { margin-bottom: 28px; }
+    .item p { margin: 6px 0; }
+    .sub-item { margin: 10px 0 10px 20px; padding-left: 12px; border-left: 2px solid #ddd; }
+    .implication { background: #f0f4ff; border-left: 3px solid #4a7cdc; padding: 8px 12px; margin-top: 8px; font-size: 0.88rem; color: #333; }
+    a { color: #1a56db; }
+    /* Glance */
+    .glance-list { margin: 0; padding-left: 20px; }
+    .glance-list li { margin: 4px 0; font-size: 0.95rem; }
+    /* State of the Market */
+    .state-of-market { background: #f7f7f7; border: 1px solid #ddd; padding: 20px 24px; margin-top: 32px; border-radius: 4px; }
+    .state-section-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.07em; color: #888; margin: 0 0 8px; }
+    /* Scorecard */
+    .scorecard-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 28px; }
+    .scorecard-table th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #888; font-weight: normal; text-align: left; padding: 4px 8px 8px 0; border-bottom: 1px solid #e0e0e0; }
+    .scorecard-table td { padding: 8px 8px 8px 0; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+    .scorecard-table tr:last-child td { border-bottom: none; }
+    .scorecard-front { font-weight: bold; color: #222; white-space: nowrap; }
+    .status-favorable { display: inline-block; background: #e8f8ec; color: #1a7a3a; font-size: 0.72rem; font-weight: bold; padding: 2px 7px; border-radius: 3px; white-space: nowrap; }
+    .status-neutral { display: inline-block; background: #f4f4f4; color: #555; font-size: 0.72rem; font-weight: bold; padding: 2px 7px; border-radius: 3px; white-space: nowrap; }
+    .status-hostile { display: inline-block; background: #fde8e8; color: #c0392b; font-size: 0.72rem; font-weight: bold; padding: 2px 7px; border-radius: 3px; white-space: nowrap; }
+    .trend { font-size: 1rem; font-weight: bold; }
+    .trend-up { color: #1a7a3a; }
+    .trend-flat { color: #888; }
+    .trend-down { color: #c0392b; }
+    .scorecard-note { font-size: 0.8rem; color: #666; font-style: italic; }
+    /* Market Landscape */
+    .market-layout { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .market-legend { font-size: 0.8rem; color: #444; }
+    .legend-item { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .legend-swatch { width: 14px; height: 14px; border-radius: 2px; flex-shrink: 0; }
+    .legend-secure { background: #4a7cdc; }
+    .legend-threatened { background: repeating-linear-gradient(45deg, #4a7cdc, #4a7cdc 3px, #a8c0f0 3px, #a8c0f0 6px); }
+    .legend-restricted { background: #e0e0e0; }
+    .market-note { font-size: 0.75rem; color: #999; font-style: italic; margin-top: 12px; line-height: 1.5; }
+    /* Industry Outlook */
+    .outlook-box { background: #f7f7f7; border: 1px solid #ddd; padding: 20px 24px; margin-top: 40px; border-radius: 4px; }
+    .outlook-box h2 { margin-top: 0; }
+  </style>
+</head>
+<body>
+
+  <h1>Prediction Markets Weekly</h1>
+  <div class="subtitle">The Regulatory Battle</div>
+  <div class="date">March 23-29</div>
+
+  <h2>This Week at a Glance</h2>
+  <ul class="glance-list">
+    <li>CFTC Chairman Selig launches Innovation Task Force with prediction markets as explicit focus.</li>
+    <li>Senators Schiff and Curtis introduce bipartisan Prediction Markets Are Gambling Act to ban sports and casino-style event contracts from CFTC-regulated platforms.</li>
+    <li>Senators Merkley and Warren introduce the STOP Corrupt Bets Act to ban contracts on elections, war, and government actions.</li>
+    <li>Representatives Smith and Budzinski introduce the PREDICT Act barring members of Congress and federal officials from trading on political events in prediction markets.</li>
+    <li>California Governor Newsom signs executive order barring state officials from using nonpublic information to profit on prediction markets.</li>
+    <li>Kalshi and Polymarket announce new technological guardrails blocking politicians and athletes from trading in relevant markets.</li>
+  </ul>
+
+  <!-- State of the Market -->
+  <div class="state-of-market">
+    <h2 style="margin-top:0; border-bottom-color:#ccc;">State of the Market</h2>
+
+    <p class="state-section-label">Regulatory Scorecard</p>
+    <table class="scorecard-table">
+      <thead>
+        <tr>
+          <th style="width:22%">Front</th>
+          <th style="width:20%">Status</th>
+          <th style="width:8%">Week</th>
+          <th>Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="scorecard-front">CFTC / Federal</td>
+          <td><span class="status-favorable">FAVORABLE</span></td>
+          <td><span class="trend trend-flat">→</span></td>
+          <td class="scorecard-note">Innovation Task Force launched; ANPRM comment period open.</td>
+        </tr>
+        <tr>
+          <td class="scorecard-front">Congress</td>
+          <td><span class="status-hostile">HOSTILE</span></td>
+          <td><span class="trend trend-flat">→</span></td>
+          <td class="scorecard-note">Three restrictive bills introduced in one week; bipartisan and bicameral.</td>
+        </tr>
+        <tr>
+          <td class="scorecard-front">State Enforcement</td>
+          <td><span class="status-hostile">HOSTILE</span></td>
+          <td><span class="trend trend-flat">→</span></td>
+          <td class="scorecard-note">Newsom executive order covers California state officials; Arizona charges and Nevada TRO active.</td>
+        </tr>
+        <tr>
+          <td class="scorecard-front">Federal Courts</td>
+          <td><span class="status-neutral">NEUTRAL</span></td>
+          <td><span class="trend trend-flat">→</span></td>
+          <td class="scorecard-note">No substantive rulings; preemption questions unresolved.</td>
+        </tr>
+        <tr>
+          <td class="scorecard-front">Market Integrity</td>
+          <td><span class="status-neutral">NEUTRAL</span></td>
+          <td><span class="trend trend-flat">→</span></td>
+          <td class="scorecard-note">Platforms strengthen guardrails; prior incidents driving legislative pressure.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="state-section-label">Market Landscape</p>
+    <div class="market-layout">
+      <svg id="market-pie" viewBox="0 0 200 200" width="160" height="160" style="flex-shrink:0;"></svg>
+      <div>
+        <div class="market-legend">
+          <div class="legend-item"><span class="legend-swatch legend-secure"></span> Secure — legal and operating</div>
+          <div class="legend-item"><span class="legend-swatch legend-threatened"></span> Under Threat — legal but facing active challenge</div>
+          <div class="legend-item"><span class="legend-swatch legend-restricted"></span> Restricted — banned or legally unavailable</div>
+        </div>
+        <p class="market-note">Slices represent estimated total market share per segment. Updated monthly.</p>
+      </div>
+    </div>
+    <script>
+    (function() {
+      // UPDATE monthly. Entries: [label, share (0-100), 'secure'|'threatened'|'restricted']
+      // Sports and Politics moved to 'threatened': active Senate legislation (Prediction Markets Are Gambling Act,
+      // STOP Corrupt Bets Act) targets both contract types with bipartisan sponsorship.
+      var segments = [
+        ['Sports',    35, 'threatened'],
+        ['Politics',  30, 'threatened'],
+        ['Financial', 15, 'secure'],
+        ['Other',     20, 'secure']
+      ];
+      var svg = document.getElementById('market-pie');
+      var ns = 'http://www.w3.org/2000/svg';
+      var cx = 100, cy = 100, r = 86;
+      var defs = document.createElementNS(ns, 'defs');
+      defs.innerHTML = '<pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45 0 0)"><rect width="6" height="6" fill="#a8c0f0"/><line x1="0" y1="0" x2="0" y2="6" stroke="#4a7cdc" stroke-width="2.5"/></pattern>';
+      svg.appendChild(defs);
+      var colors = { secure: '#4a7cdc', threatened: 'url(#hatch)', restricted: '#ddd' };
+      var total = segments.reduce(function(s,g){return s+g[1];},0);
+      var a = -Math.PI/2;
+      segments.forEach(function(g) {
+        var da = (g[1]/total)*2*Math.PI, ea = a+da;
+        var path = document.createElementNS(ns,'path');
+        path.setAttribute('d','M'+cx+','+cy+' L'+(cx+r*Math.cos(a))+','+(cy+r*Math.sin(a))+' A'+r+','+r+' 0 '+(da>Math.PI?1:0)+',1 '+(cx+r*Math.cos(ea))+','+(cy+r*Math.sin(ea))+' Z');
+        path.setAttribute('fill', colors[g[2]]);
+        path.setAttribute('stroke','#fff');
+        path.setAttribute('stroke-width','2');
+        svg.appendChild(path);
+        var ma = a+da/2;
+        var t = document.createElementNS(ns,'text');
+        t.setAttribute('x', cx+(r*0.62)*Math.cos(ma));
+        t.setAttribute('y', cy+(r*0.62)*Math.sin(ma));
+        t.setAttribute('text-anchor','middle');
+        t.setAttribute('dominant-baseline','middle');
+        t.setAttribute('font-size','9');
+        t.setAttribute('font-family','Georgia,serif');
+        t.setAttribute('fill', g[2]==='restricted'?'#999':'#fff');
+        t.setAttribute('font-weight','bold');
+        t.textContent = g[0];
+        svg.appendChild(t);
+        a = ea;
+      });
+    })();
+    </script>
+  </div>
+
+  <h2>Federal Regulation & CFTC</h2>
+
+  <div class="item">
+    <h3>CFTC Launches Innovation Task Force with Prediction Markets as Explicit Focus</h3>
+    <p>CFTC Chairman Michael S. Selig announced the formation of an Innovation Task Force on March 24, designating prediction markets and event contracts as one of three core focus areas alongside crypto assets and artificial intelligence. The task force will develop regulatory frameworks for each area and coordinate with other federal agencies, including the Securities and Exchange Commission. It will be led by Michael J. Passalacqua, a senior adviser to the chairman, and will work in partnership with the Commission's Innovation Advisory Committee.</p>
+    <p>Selig framed the task force as a framework-setting mechanism: "By establishing a clear regulatory framework for innovators building on the new frontier of finance, we can foster responsible innovation at home and ensure American market participants are not left on the sidelines."</p>
+    <p>(<a href="https://www.cftc.gov/PressRoom/PressReleases/9201-26">CFTC Press Release 9201-26, March 24</a>  ·  <a href="https://decrypt.co/362212/cftc-unveils-innovation-task-force-crypto-ai-prediction-markets">Decrypt, March 24</a>)</p>
+    <div class="implication"><strong>Industry implication:</strong> The task force signals that the CFTC intends to lead the regulatory framing of prediction markets rather than cede that ground to Congress or state enforcement bodies. A dedicated regulatory framework could clarify which contract types are permissible and under what conditions — providing the kind of legal certainty the industry has sought. The timing, launched the same day as the Schiff-Curtis bill introduction, reflects competing federal visions: one branch working to define a viable regulatory structure while another moves to restrict or ban the industry outright.</div>
+  </div>
+
+  <h2>Congressional & Legislative Activity</h2>
+
+  <div class="item">
+    <h3>Three Restrictive Bills Introduced as Congressional Pressure Escalates</h3>
+    <p>The week of March 23 saw three separate prediction markets bills introduced in Congress — spanning both chambers and both parties — each targeting a different dimension of the industry's operations. None has yet received a committee hearing or vote.</p>
+
+    <h4>Prediction Markets Are Gambling Act (Schiff-Curtis) — March 23</h4>
+    <div class="sub-item">
+      <p>Senators Adam Schiff (D-CA) and John Curtis (R-UT) introduced the bipartisan Prediction Markets Are Gambling Act, which would amend the Commodity Exchange Act to bar any CFTC-registered entity from listing contracts that closely resemble sports bets or casino-style games. The bill targets the regulatory structure that has allowed prediction markets to offer sports-related contracts under CFTC oversight while bypassing state gaming laws and tribal gaming compacts. Co-sponsors include Senators Elizabeth Warren (D-MA), Richard Blumenthal (D-CT), Chris Van Hollen (D-MD), and Sheldon Whitehouse (D-RI) — the same four who co-sponsored the STOP Corrupt Bets Act introduced three days later.</p>
+      <p>Sponsors characterize the bill as closing a regulatory "backdoor" that enables platforms to sidestep state consumer protections and gaming taxes. Curtis and Schiff appeared jointly on CNBC to make the case for the legislation.</p>
+      <p>(<a href="https://www.curtis.senate.gov/press-releases/curtis-schiff-introduce-bipartisan-legislation-to-ban-sports-prediction-market-contracts/">Senator Curtis press release, March 23</a>  ·  <a href="https://www.schiff.senate.gov/news/press-releases/news-sens-schiff-curtis-introduce-bipartisan-legislation-to-ban-sports-prediction-market-contracts/">Senator Schiff press release, March 23</a>  ·  <a href="https://www.cnbc.com/2026/03/25/prediction-markets-bill-insider-trading-kalshi-polymarket-adam-schiff-john-curtis.html">CNBC, March 25</a>)</p>
+    </div>
+
+    <h4>PREDICT Act (Smith-Budzinski) — March 25</h4>
+    <div class="sub-item">
+      <p>Representatives Adrian Smith (R-NE) and Nikki Budzinski (D-IL) introduced the Preventing Real-time Exploitation and Deceptive Insider Congressional Trading Act (PREDICT Act), a bipartisan House bill targeting a narrower problem: government insiders trading on prediction markets using nonpublic information. The bill would prohibit members of Congress, their spouses and dependent children, and other political appointees from trading on political events, policy decisions, and government actions. Violations would result in a civil penalty of 10 percent of the transaction value plus full disgorgement of profits to the U.S. Treasury.</p>
+      <p>(<a href="https://adriansmith.house.gov/media/press-releases/smith-budzinski-introduce-bipartisan-bill-ban-members-congress-federal">Rep. Smith press release, March 25</a>  ·  <a href="https://budzinski.house.gov/posts/budzinski-and-smith-introduce-bill-to-ban-members-of-congress-federal-officials-from-insider-prediction-market-trading">Rep. Budzinski press release, March 25</a>)</p>
+    </div>
+
+    <h4>STOP Corrupt Bets Act (Merkley-Raskin) — March 26</h4>
+    <div class="sub-item">
+      <p>Senator Jeff Merkley (D-OR) and Representative Jamie Raskin (D-MD), joined by Senators Warren, Blumenthal, Van Hollen, and Whitehouse, introduced the STOP Corrupt Bets Act — the most sweeping bill of the three. The bicameral legislation would prohibit event contracts tied to elections, war, and government actions, direct the CFTC to block markets without genuine hedging purposes, and require a Government Accountability Office study on prediction markets and insider trading. Merkley stated that prediction markets covering government decisions are "ripe for corruption and erodes public trust" when any participant can trade on nonpublic information about government actions.</p>
+      <p>(<a href="https://raskin.house.gov/press-releases?id=F933A3B6-436B-45F4-B9A0-C58D2615E158">Rep. Raskin press release, March 26</a>  ·  <a href="https://www.merkley.senate.gov/new-merkley-raskin-legislation-bans-gambling-on-elections-sports-war-and-government-activity/">Senator Merkley press release, March 26</a>  ·  <a href="https://www.axios.com/2026/03/26/prediction-market-ban-bill-jeff-merkley">Axios, March 26</a>)</p>
+    </div>
+
+    <div class="implication"><strong>Industry implication:</strong> Three bills in five days — bipartisan, bicameral, targeting sports contracts, political contracts, and government official participation — signals that Congress is no longer treating prediction markets as a fringe regulatory question. The three approaches are not mutually exclusive: all three could be enacted independently, compounding restrictions on the industry.</div>
+  </div>
+
+  <h2>State-Level Activity</h2>
+
+  <div class="item">
+    <h3>Newsom Issues Executive Order on Prediction Market Insider Trading</h3>
+    <p>Governor Gavin Newsom signed an executive order on March 27 prohibiting all gubernatorial appointees from using confidential or nonpublic information obtained through their official roles to profit — or to assist others in profiting — from prediction markets. The ban extends to transactions made on behalf of spouses, children, other family members, and business partners. It takes effect immediately and applies to all individuals in state positions appointed by the governor's office.</p>
+    <p>The governor's office cited documented incidents of apparent insider trading on offshore prediction platforms as the impetus: including a trader who made $410,000 betting on the U.S. military capture of Venezuelan President Nicolás Maduro hours before the operation became public, and six individuals who collectively netted $1.2 million on contracts predicting a U.S. strike against Iran. The state legislature had not yet acted on prediction market legislation, making the executive order California's first formal restriction on participation in the industry by state officials.</p>
+    <p>(<a href="https://www.gov.ca.gov/2026/03/27/governor-newsom-strengthens-bans-on-insider-betting-by-state-officials-takes-aim-at-corruption-fueled-by-trump/">California Governor's Office, March 27</a>  ·  <a href="https://decrypt.co/362598/gavin-newsom-bans-california-officials-prediction-market-insider-trading">Decrypt, March 27</a>)</p>
+    <div class="implication"><strong>Industry implication:</strong> Newsom's action does not regulate the platforms themselves — it restricts the conduct of California state officials. But it establishes a state-level policy precedent that other governors can replicate without legislative action, potentially creating a patchwork of varying participation restrictions across states even where direct enforcement against platforms remains legally contested. The cited insider trading incidents — involving military and foreign policy actions — illustrate the specific nonpublic information categories that have drawn the most scrutiny and that the STOP Corrupt Bets Act and PREDICT Act both target directly.</div>
+  </div>
+
+  <h2>Market Integrity & Compliance</h2>
+
+  <div class="item">
+    <h3>Kalshi and Polymarket Announce Insider Trading Guardrails, March 23</h3>
+    <p>Both platforms announced new technological controls on March 23, the same day as the Schiff-Curtis bill introduction. Kalshi stated it would preemptively block political candidates from trading on their own campaigns and bar individuals involved in college or professional sports — players, coaches, team employees — from trading on markets related to their sport. Polymarket announced parallel measures improving its market integrity rules. Both platforms also said they were expanding surveillance tooling to monitor for unusual trading patterns associated with insider information.</p>
+    <p>The announcements followed months of congressional attention to documented incidents on offshore exchanges, including large pre-event profits on contracts tied to Venezuelan and Iranian military actions. Neither platform specified the technical mechanisms for verifying prohibited individuals' identities, or how the controls would apply to indirect trading through family members or corporate entities.</p>
+    <p>(<a href="https://www.usnews.com/news/business/articles/2026-03-23/kalshi-and-polymarket-rush-to-ban-insider-trading-as-senators-move-to-curb-prediction-markets">U.S. News, March 23</a>  ·  <a href="https://finance.yahoo.com/markets/options/articles/kalshi-polymarket-rush-ban-211555260.html">Yahoo Finance, March 23</a>)</p>
+    <div class="implication"><strong>Industry implication:</strong> Coordinated same-day announcements on the day of a major legislative introduction reflect a calculated industry response: preempt the argument that platforms are not self-policing. The legislative record will include these announcements, and sponsors of the Schiff-Curtis bill explicitly noted the same day that the new restrictions were insufficient. The gap between platform-level controls and the scope of legislative proposals — which would ban entire contract categories regardless of who is trading — suggests that compliance gestures alone are unlikely to redirect the congressional debate.</div>
+  </div>
+
+  <h2>Company News</h2>
+
+  <div class="item">
+    <h3>5(c) Capital Launches $35M Prediction Markets Venture Fund</h3>
+    <p>A new sector-focused venture capital fund, 5(c) Capital, announced a $35 million fundraise targeting early-stage companies in the prediction markets ecosystem. The fund is led by Adhi Rajaprabhakaran, a former Kalshi trader, and Noah Zingler-Sternig, Kalshi's former head of operations. Despite their public rivalry, the CEOs of both major prediction market platforms — Tarek Mansour of Kalshi and Shayne Coplan of Polymarket — are backing the fund, as are Marc Andreessen and Ribbit Capital. The fund's name references Section 5(c) of the Commodity Exchange Act, the statutory provision governing designated contract markets under which CFTC-regulated prediction market platforms operate.</p>
+    <p>The fact that the announcement came the same week as three restrictive congressional bills reflects the split character of the current moment: sustained venture capital and industry-level investment alongside intensifying legislative and regulatory pressure. Kalshi had closed a $1 billion raise at a $22 billion valuation the prior week.</p>
+    <p>(<a href="https://techcrunch.com/2026/03/23/despite-bitter-rivalry-kalshi-polymarket-ceos-back-35m-predictions-markets-vc-fund/">TechCrunch, March 23</a>  ·  <a href="https://www.bloomberg.com/news/articles/2026-03-23/kalshi-polymarket-founders-back-new-prediction-market-vc-fund">Bloomberg, March 23</a>  ·  <a href="https://fortune.com/2026/03/23/kalshi-polymarket-5cc-capital-prediction-market-fund-raise/">Fortune, March 23</a>)</p>
+    <div class="implication"><strong>Industry implication:</strong> A dedicated sector VC fund signals investor conviction that prediction markets are here to stay and worth building around. There appears to be shared interest in funding the broader ecosystem — data providers, compliance tools, liquidity infrastructure — that a maturing prediction markets industry will require.</div>
+  </div>
+
+  <!-- Industry Outlook -->
+  <div class="outlook-box">
+    <h2 style="margin-top:0;">Industry Outlook</h2>
+    <p>The week of March 23 crystallized the central tension defining the prediction markets industry in 2026: a CFTC working to establish a regulatory framework that treats platforms as legitimate derivatives markets, and a Congress introducing overlapping bills to ban or restrict the contracts driving the industry's growth. Three bills in five days — each with bipartisan backing — reflect genuine legislative momentum rather than isolated posturing. The scope of their combined restrictions, if enacted, would threaten or eliminate the sports and political contracts that account for the majority of current trading volume. The critical variable is now sequencing: whether the CFTC Innovation Task Force can produce a workable regulatory framework before Congress acts, or whether legislative restrictions foreclose parts of the market first. Platform-level guardrails announced this week have not satisfied the legislators driving the debate — a gap that the coming weeks of ANPRM comment activity and committee dynamics will begin to define.</p>
+  </div>
+
+  <!-- Edit Mode Toolbar -->
+  <div id="pmw-toolbar">
+    <button id="pmw-edit-btn" onclick="pmwToggleEdit()">✏️ Edit Mode</button>
+    <button id="pmw-save-btn" onclick="pmwSave()">💾 Save Edits</button>
+  </div>
+
+  <script>
+  (function() {
+    var EDITABLE_SELECTORS = [
+      'h1','h2','h3','h4','.subtitle','.date',
+      '.glance-list li','.item p','.implication',
+      '.scorecard-note','.market-note','.outlook-box p',
+      '.sub-item p','.state-section-label'
+    ];
+    var editMode = false;
+
+    window.pmwToggleEdit = function() {
+      editMode = !editMode;
+      var btn = document.getElementById('pmw-edit-btn');
+      var saveBtn = document.getElementById('pmw-save-btn');
+      document.body.classList.toggle('edit-mode', editMode);
+      btn.textContent = editMode ? '✕ Exit Edit' : '✏️ Edit Mode';
+      btn.classList.toggle('active', editMode);
+      saveBtn.style.display = editMode ? 'inline-block' : 'none';
+
+      EDITABLE_SELECTORS.forEach(function(sel) {
+        document.querySelectorAll(sel).forEach(function(el) {
+          if (editMode) {
+            el.setAttribute('contenteditable', 'true');
+            el.setAttribute('spellcheck', 'true');
+          } else {
+            el.removeAttribute('contenteditable');
+            el.removeAttribute('spellcheck');
+          }
+        });
+      });
+    };
+
+    window.pmwSave = function() {
+      // Exit edit mode first
+      editMode = false;
+      document.body.classList.remove('edit-mode');
+      EDITABLE_SELECTORS.forEach(function(sel) {
+        document.querySelectorAll(sel).forEach(function(el) {
+          el.removeAttribute('contenteditable');
+          el.removeAttribute('spellcheck');
+        });
+      });
+
+      // Remove toolbar from saved output
+      var toolbar = document.getElementById('pmw-toolbar');
+      var toolbarParent = toolbar.parentNode;
+      toolbarParent.removeChild(toolbar);
+
+      // Serialize and download
+      var html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      var blob = new Blob([html], { type: 'text/html' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'digest_2026-03-23_edited.html';
+      a.click();
+
+      // Re-add toolbar to live page
+      toolbarParent.appendChild(toolbar);
+      document.getElementById('pmw-edit-btn').textContent = '✏️ Edit Mode';
+      document.getElementById('pmw-edit-btn').classList.remove('active');
+      document.getElementById('pmw-save-btn').style.display = 'none';
+    };
+  })();
+  </script>
+
+</body>
+</html>

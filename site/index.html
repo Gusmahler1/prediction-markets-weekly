@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prediction Markets Weekly</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: Georgia, serif;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+      color: #1a1a1a;
+      line-height: 1.75;
+    }
+
+    /* ── Header ── */
+    .site-header {
+      padding: 48px 0 32px;
+      border-bottom: 2px solid #1a1a1a;
+      margin-bottom: 40px;
+    }
+    .site-header h1 {
+      font-size: 1.75rem;
+      margin: 0 0 4px;
+      letter-spacing: -0.01em;
+    }
+    .tagline {
+      font-size: 0.95rem;
+      color: #555;
+      font-style: italic;
+      margin: 0 0 24px;
+    }
+    .header-meta {
+      font-size: 0.85rem;
+      color: #888;
+      margin-bottom: 24px;
+      font-family: -apple-system, sans-serif;
+    }
+    .subscribe-btn {
+      display: inline-block;
+      background: #1a1a1a;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 22px;
+      border-radius: 4px;
+      border: none;
+      font-family: -apple-system, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .subscribe-btn:hover { background: #333; }
+
+    /* ── Section headers ── */
+    h2 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #888;
+      font-family: -apple-system, sans-serif;
+      font-weight: 600;
+      margin: 48px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    /* ── Archive ── */
+    .archive-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .archive-item {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid #f0f0f0;
+      text-decoration: none;
+      color: inherit;
+    }
+    .archive-item:last-child { border-bottom: none; }
+    .archive-item:hover .archive-title { color: #1a56db; }
+    .archive-date {
+      font-family: -apple-system, sans-serif;
+      font-size: 0.8rem;
+      color: #999;
+      white-space: nowrap;
+      flex-shrink: 0;
+      width: 80px;
+    }
+    .archive-content { flex: 1; }
+    .archive-title {
+      font-size: 0.95rem;
+      font-weight: bold;
+      margin-bottom: 2px;
+      transition: color 0.1s;
+    }
+    .archive-summary {
+      font-size: 0.85rem;
+      color: #666;
+      font-family: -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+
+    /* ── About ── */
+    .about-section p {
+      margin: 0 0 18px;
+      font-size: 0.97rem;
+    }
+    .about-section p:last-child { margin-bottom: 0; }
+    .about-sig {
+      font-style: italic;
+      color: #555;
+      margin-top: 8px !important;
+    }
+
+    /* ── Footer ── */
+    .site-footer {
+      margin-top: 64px;
+      padding-top: 20px;
+      border-top: 1px solid #e8e8e8;
+      font-family: -apple-system, sans-serif;
+      font-size: 0.78rem;
+      color: #aaa;
+    }
+
+    /* ── Subscribe Modal ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 8px;
+      padding: 40px 36px 36px;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 20px;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: #999;
+      line-height: 1;
+      padding: 4px;
+    }
+    .modal-close:hover { color: #333; }
+    .modal-box h3 {
+      font-family: Georgia, serif;
+      font-size: 1.2rem;
+      margin: 0 0 6px;
+    }
+    .modal-box p {
+      font-family: -apple-system, sans-serif;
+      font-size: 0.85rem;
+      color: #666;
+      margin: 0 0 24px;
+      line-height: 1.5;
+    }
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .modal-form input[type="email"] {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #d0d0d0;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-family: -apple-system, sans-serif;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .modal-form input[type="email"]:focus { border-color: #1a1a1a; }
+    .modal-form button[type="submit"] {
+      background: #1a1a1a;
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: 4px;
+      font-family: -apple-system, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .modal-form button[type="submit"]:hover { background: #333; }
+    .modal-form button[type="submit"]:disabled { background: #999; cursor: default; }
+    .modal-msg {
+      display: none;
+      font-family: -apple-system, sans-serif;
+      font-size: 0.85rem;
+      margin-top: 12px;
+      text-align: center;
+    }
+    .modal-msg.success { color: #2a7a2a; }
+    .modal-msg.error   { color: #b00; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>Prediction Markets Weekly</h1>
+    <p class="tagline">The Regulatory Battle</p>
+    <p class="header-meta">Weekly coverage of CFTC rulemaking, congressional activity, state enforcement, and company news in the prediction markets industry.</p>
+    <button class="subscribe-btn" onclick="document.getElementById('subscribeModal').classList.add('open')">Subscribe — it's free</button>
+  </header>
+
+  <!-- Subscribe Modal -->
+  <div class="modal-overlay" id="subscribeModal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="document.getElementById('subscribeModal').classList.remove('open')" aria-label="Close">&times;</button>
+      <h3>Prediction Markets Weekly</h3>
+      <p>Weekly coverage of CFTC rulemaking, congressional activity, state enforcement, and company news. Free.</p>
+      <form class="modal-form" id="subscribeForm">
+        <input type="email" id="subEmail" placeholder="your@email.com" required autocomplete="email">
+        <button type="submit" id="subBtn">Subscribe</button>
+      </form>
+      <div class="modal-msg" id="subMsg"></div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('subscribeForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const email = document.getElementById('subEmail').value.trim();
+      const btn   = document.getElementById('subBtn');
+      const msg   = document.getElementById('subMsg');
+
+      btn.disabled = true;
+      btn.textContent = 'Subscribing…';
+      msg.style.display = 'none';
+
+      try {
+        const body = new URLSearchParams({
+          email: email,
+          publication_id: 'pub_cb4ef2f3-c666-4cb0-9f02-94365aca6d45',
+          double_optin: 'false'
+        });
+        await fetch('https://app.beehiiv.com/subscribing/get', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: body.toString(),
+          mode: 'no-cors'
+        });
+        document.getElementById('subscribeForm').style.display = 'none';
+        msg.className = 'modal-msg success';
+        msg.textContent = "You're subscribed! Check your inbox.";
+        msg.style.display = 'block';
+      } catch(err) {
+        btn.disabled = false;
+        btn.textContent = 'Subscribe';
+        msg.className = 'modal-msg error';
+        msg.textContent = 'Something went wrong. Please try again.';
+        msg.style.display = 'block';
+      }
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') document.getElementById('subscribeModal').classList.remove('open');
+    });
+  </script>
+
+  <h2>Archive</h2>
+
+  <ul class="archive-list">
+    <li>
+      <a class="archive-item" href="digest_2026-04-20.html">
+        <span class="archive-date">Apr 20</span>
+        <span class="archive-content">
+          <div class="archive-title">First federal insider trading prosecution targets Polymarket; Brazil bans 27 prediction market platforms</div>
+          <div class="archive-summary">CFTC and DOJ charge a soldier who used classified intelligence to trade Polymarket's Maduro contract; Kalshi suspends three congressional candidates; Brazil's securities regulator blocks Kalshi, Polymarket, and 25 others; both platforms launch perpetual futures products.</div>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="archive-item" href="digest_2026-04-13.html">
+        <span class="archive-date">Apr 13</span>
+        <span class="archive-content">
+          <div class="archive-title">Selig pledges insider trading crackdown before Congress; Ninth Circuit leans Nevada's way on sports contracts</div>
+          <div class="archive-summary">CFTC chairman vows enforcement action and announces CIA-veteran enforcement hire; appellate judges call platforms' preemption claims "sophistry"; Arizona TRO approaches April 24 expiration; Tennessee felony bill advances to Senate floor.</div>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="archive-item" href="digest_2026-04-06.html">
+        <span class="archive-date">Apr 6</span>
+        <span class="archive-content">
+          <div class="archive-title">Federal judge halts Arizona's Kalshi prosecution; Iran ceasefire trades trigger congressional furor</div>
+          <div class="archive-summary">First court ruling validates CFTC preemption argument; 50+ new Polymarket accounts bet on Iran ceasefire before Trump's announcement; White House warns staff; eight House Democrats demand CFTC enforcement on offshore war bets.</div>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="archive-item" href="digest_2026-03-30.html">
+        <span class="archive-date">Mar 30</span>
+        <span class="archive-content">
+          <div class="archive-title">Federal government sues three states to block prediction market crackdowns</div>
+          <div class="archive-summary">DOJ sues Arizona, Connecticut, and Illinois; CFTC elevates insider trading as formal enforcement priority; NFL pressures platforms on sports contracts; Kalshi launches D.C. ad campaign targeting Polymarket.</div>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="archive-item" href="digest_2026-03-23.html">
+        <span class="archive-date">Mar 23</span>
+        <span class="archive-content">
+          <div class="archive-title">Three restrictive bills in five days as congressional pressure escalates</div>
+          <div class="archive-summary">Schiff-Curtis sports ban, Merkley STOP Corrupt Bets Act, and Smith-Budzinski PREDICT Act introduced in one week; CFTC launches Innovation Task Force; 5(c) Capital raises $35M prediction markets VC fund.</div>
+        </span>
+      </a>
+    </li>
+  </ul>
+
+  <h2>About</h2>
+
+  <div class="about-section">
+    <p>I've always loved to compete. I was a serious soccer player growing up, but off the field, I scratched my competitive itch through other — often less dignified — means, invariably tied to money. Clash Royale with friends, poker with anyone who'd sit down. When New York legalized sports betting in January 2022, I was a high school senior and close to the first in line. The stakes were low, but that wasn't the point.</p>
+    <p>In college, I got deep into politics. The game theory I had long encountered in poker was on display at geopolitical scale, and I found it fascinating. Then prediction markets crossed my radar, fusing two interests that had defined different chapters of my life into a single industry still finding its footing.</p>
+    <p>The space has since exploded: monthly trading volumes now exceed $20B — more than what prediction markets saw in all of 2024. But fast growth and legitimacy aren't the same thing. Prediction market companies are fighting for their survival in one of the messier regulatory environments in recent memory: criminal charges, competing legislative frameworks, state injunctions, and a federal agency rewriting its rules in real time.</p>
+    <p>This newsletter covers that fight.</p>
+    <p class="about-sig">— Gus Mahler</p>
+  </div>
+
+  <footer class="site-footer">
+    &copy; 2026 Prediction Markets Weekly &nbsp;·&nbsp; <a href="mailto:gusmahler04@gmail.com" style="color:#aaa;">gusmahler04@gmail.com</a>
+  </footer>
+
+
+</body>
+</html>

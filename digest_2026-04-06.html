@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prediction Markets Weekly — April 6, 2026</title>
+  <style>
+    body { font-family: Georgia, serif; max-width: 680px; margin: 40px auto; padding: 0 20px; color: #1a1a1a; line-height: 1.75; }
+    #pmw-toolbar { position: fixed; top: 16px; right: 16px; z-index: 9999; display: flex; gap: 8px; font-family: -apple-system, sans-serif; }
+    #pmw-toolbar button { padding: 6px 14px; border-radius: 5px; border: none; cursor: pointer; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.03em; }
+    #pmw-edit-btn { background: #1a1a1a; color: #fff; }
+    #pmw-edit-btn.active { background: #c0392b; }
+    #pmw-save-btn { background: #1a7a3a; color: #fff; display: none; }
+    body.edit-mode [contenteditable] { outline: 1px dashed #4a7cdc; border-radius: 2px; }
+    body.edit-mode [contenteditable]:focus { outline: 2px solid #4a7cdc; background: #f7faff; }
+    h1 { font-size: 2rem; margin-bottom: 6px; margin-top: 0; }
+    .subtitle { font-size: 1.1rem; font-weight: 500; letter-spacing: 0.04em; color: #222; font-family: -apple-system, 'Helvetica Neue', sans-serif; border-bottom: 2px solid #1a1a1a; padding-bottom: 12px; margin-bottom: 0; margin-top: 6px; display: block; }
+    h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.06em; color: #444; margin-top: 40px; margin-bottom: 12px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+    h3 { font-size: 1rem; margin-bottom: 4px; margin-top: 24px; }
+    h4 { font-size: 0.92rem; font-weight: bold; font-style: normal; margin: 14px 0 4px 16px; color: #222; }
+    .date { font-size: 0.85rem; color: #888; margin-bottom: 28px; }
+    .item { margin-bottom: 28px; }
+    .item p { margin: 6px 0; }
+    .sub-item { margin: 10px 0 10px 20px; padding-left: 12px; border-left: 2px solid #ddd; }
+    .implication { background: #f0f4ff; border-left: 3px solid #4a7cdc; padding: 8px 12px; margin-top: 8px; font-size: 0.88rem; color: #333; }
+    .implication ul { margin: 4px 0; padding-left: 18px; }
+    .implication li { margin: 3px 0; }
+    a { color: #1a1a1a; }
+    .glance-list { margin: 0; padding-left: 20px; }
+    .glance-list li { margin: 4px 0; font-size: 0.95rem; }
+    .state-of-market { background: #f7f7f7; border: 1px solid #ddd; padding: 20px 24px; margin-top: 32px; border-radius: 4px; }
+    .state-section-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.07em; color: #888; margin: 0 0 8px; }
+    .scorecard-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 4px; }
+    .scorecard-table th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #888; font-weight: normal; text-align: left; padding: 4px 8px 8px 0; border-bottom: 1px solid #e0e0e0; }
+    .scorecard-table td { padding: 8px 8px 8px 0; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+    .scorecard-table tr:last-child td { border-bottom: none; }
+    .scorecard-front { font-weight: bold; color: #222; white-space: nowrap; }
+    .status-favorable { display: inline-block; background: #e8f8ec; color: #1a7a3a; font-size: 0.72rem; font-weight: bold; padding: 2px 7px; border-radius: 3px; white-space: nowrap; }
+    .status-neutral { display: inline-block; background: #f4f4f4; color: #555; font-size: 0.72rem; font-weight: bold; padding: 2px 7px; border-radius: 3px; white-space: nowrap; }
+    .status-hostile { display: inline-block; background: #fde8e8; color: #c0392b; font-size: 0.72rem; font-weight: bold; padding: 2px 7px; border-radius: 3px; white-space: nowrap; }
+    .scorecard-note { font-size: 0.8rem; color: #666; font-style: italic; }
+    .outlook-box { background: #f7f7f7; border: 1px solid #ddd; padding: 20px 24px; margin-top: 40px; border-radius: 4px; }
+    .outlook-box h2 { margin-top: 0; }
+  </style>
+</head>
+<body>
+
+<div id="pmw-toolbar">
+  <button id="pmw-edit-btn">Edit</button>
+  <button id="pmw-save-btn">Save HTML</button>
+</div>
+
+<h1>Prediction Markets Weekly</h1>
+<span class="subtitle">The Regulatory Fight</span>
+<div class="date">Week of April 6, 2026</div>
+
+<h2>This Week at a Glance</h2>
+<ul class="glance-list">
+  <li>The Third Circuit became the first federal appellate court to hold that the Commodity Exchange Act preempts state gambling laws as applied to sports event contracts on CFTC-registered platforms, affirming a preliminary injunction against New Jersey.</li>
+  <li>Federal judge Michael Liburdi granted a temporary restraining order on April 10 halting Arizona's criminal prosecution of Kalshi, finding the CFTC likely to succeed on its preemption argument.</li>
+  <li>The CFTC announced the five staff members of its new Innovation Task Force on April 10, beginning formal work on regulatory frameworks for prediction markets, crypto assets, and AI.</li>
+  <li>The Minnesota Senate Commerce and Consumer Protection Committee advanced SF 4511, a bill that would make operating a prediction market a felony punishable by up to five years in prison.</li>
+</ul>
+
+<div class="state-of-market">
+  <h2 style="margin-top:0; border-bottom-color:#ccc;">State of the Market</h2>
+  <p class="state-section-label">Regulatory Scorecard</p>
+  <table class="scorecard-table">
+    <thead>
+      <tr>
+        <th style="width:22%">Front</th>
+        <th style="width:20%">Status</th>
+        <th>Note</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="scorecard-front">CFTC / Federal</td>
+        <td><span class="status-favorable">FAVORABLE</span></td>
+        <td class="scorecard-note">Arizona TRO granted; Innovation Task Force staffed; agency actively defending platforms in federal court</td>
+      </tr>
+      <tr>
+        <td class="scorecard-front">Congress</td>
+        <td><span class="status-hostile">HOSTILE</span></td>
+        <td class="scorecard-note">Three restrictive bills pending; no hearings scheduled; no pro-industry legislative movement</td>
+      </tr>
+      <tr>
+        <td class="scorecard-front">State Enforcement</td>
+        <td><span class="status-hostile">HOSTILE</span></td>
+        <td class="scorecard-note">AZ prosecution paused by TRO; CT and IL preemption suits ongoing; MN advancing felony ban through committee</td>
+      </tr>
+      <tr>
+        <td class="scorecard-front">Federal Courts</td>
+        <td><span class="status-favorable">FAVORABLE</span></td>
+        <td class="scorecard-note">Third Circuit preemption ruling + AZ TRO; platforms winning on both appellate and trial court levels</td>
+      </tr>
+      <tr>
+        <td class="scorecard-front">Market Integrity</td>
+        <td><span class="status-neutral">NEUTRAL</span></td>
+        <td class="scorecard-note">No reported incidents; enforcement posture unchanged</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Federal Courts</h2>
+
+<div class="item">
+  <h3>Third Circuit holds CEA preempts state gambling law for CFTC-registered platforms</h3>
+  <p>The U.S. Court of Appeals for the Third Circuit issued a 2-1 opinion on April 6 in <em>KalshiEX LLC v. Flaherty</em> (No. 25-1922), affirming a preliminary injunction that prevents New Jersey gaming officials from enforcing state gambling laws against Kalshi's sports event contracts. Judge David J. Porter, joined by Chief Judge Michael A. Chagares, held that Kalshi's sports event contracts qualify as "swaps" under the Commodity Exchange Act, and that the CEA both field-preempts state regulation (meaning federal law occupies the regulatory space entirely, leaving no room for state law to operate) and conflict-preempts it (meaning New Jersey's gambling law directly conflicts with the federal framework) — the first federal appellate court to reach that conclusion. (<a href="https://www.skadden.com/insights/publications/2026/04/third-circuit-affirms-kalshis-preliminary-injunction">Skadden, April 2026</a>  ·  <a href="https://www.hklaw.com/en/insights/publications/2026/04/federal-appeals-court-cftc-jurisdiction-over-sports-event-contracts">Holland &amp; Knight, April 2026</a>)</p>
+  <p>Judge Jane Roth dissented, arguing that Kalshi's products are "virtually indistinguishable from the betting products available on online sportsbooks" and that the presumption against preemption should apply with special force in areas of traditional state authority. The ruling affirms a preliminary injunction — the court found Kalshi "likely to succeed on the merits," not a final merits holding — and the case continues in the district court.</p>
+  <div class="implication"><strong>Industry implication:</strong>
+    <ul>
+      <li>Platforms operating in the Third Circuit (New Jersey, Pennsylvania, Delaware) now have binding appellate precedent against state enforcement of gambling laws for CFTC-registered sports contracts.</li>
+      <li>The two-part legal framework — contracts-as-swaps plus CEA field preemption — is now the template every other circuit must engage with; the Ninth Circuit, which has the Nevada case, is next.</li>
+      <li>Roth's dissent is the argument state gaming regulators nationwide will cite; its inclusion in a published opinion means it has real appellate standing even in loss.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="item">
+  <h3>Federal court halts Arizona's criminal prosecution under Supremacy Clause</h3>
+  <p>Following last week's CFTC preemption suit against Arizona, U.S. District Judge Michael Liburdi granted a temporary restraining order on April 10 barring Arizona Attorney General Kris Mayes from proceeding with the state's 20-count criminal misdemeanor case against Kalshi. The TRO runs through April 24. Judge Liburdi wrote that "The CFTC has demonstrated a reasonable chance of success in showing that the [Commodity Exchange] Act, at a minimum, field preempts Arizona law. Defendants' enforcement of Arizona's gambling laws therefore violates the Supremacy Clause of the United States Constitution." (<a href="https://www.coindesk.com/policy/2026/04/10/federal-judge-blocks-arizona-from-bringing-criminal-charges-against-kalshi">CoinDesk, April 10</a>  ·  <a href="https://azmirror.com/briefs/federal-judge-blocks-arizona-ag-from-prosecuting-kalshi-says-it-violates-the-constitution/">Arizona Mirror, April 10</a>)</p>
+  <div class="implication"><strong>Industry implication:</strong>
+    <ul>
+      <li>First trial-court ruling on the CFTC's preemption theory came down in the CFTC's favor — the legal argument that seemed aggressive when filed last week is now court-validated, at least preliminarily.</li>
+      <li>The TRO expires April 24; whether the court converts it to a preliminary injunction will determine Arizona's ability to resume its criminal case while the merits are litigated.</li>
+      <li>Connecticut and Illinois remain active; the Arizona TRO doesn't bind those courts, but Judge Liburdi's Supremacy Clause language gives them a direct parallel to follow.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Federal Regulation &amp; CFTC</h2>
+
+<div class="item">
+  <h3>CFTC Innovation Task Force staffed, begins prediction markets rulemaking work</h3>
+  <p>The CFTC announced the five members of its Innovation Task Force on April 10 (PR 9210-26). The task force, established by Chairman Selig to develop regulatory frameworks for crypto assets, AI, and prediction markets, is led by senior adviser Michael J. Passalacqua. Staff members are Hank Balaban, Sam Canavos, Mark Fajfar, Eugene Gonzalez IV, and Dina Moussa. The ANPRM public comment period closes April 30, giving the task force immediate pressure to begin synthesizing stakeholder input. (<a href="https://www.cftc.gov/PressRoom/PressReleases/9210-26">CFTC PR 9210-26, April 10</a>  ·  <a href="https://www.venable.com/insights/publications/2026/04/cftc-launches-innovation-task-force-with">Venable, April 2026</a>)</p>
+  <div class="implication"><strong>Industry implication:</strong>
+    <ul>
+      <li>A named, staffed task force is the institutional precursor to a proposed rule or exemption order — the CFTC has moved past study mode into policy development.</li>
+      <li>The April 30 comment deadline creates a structural forcing function: the task force now has a concrete deadline to begin synthesizing hundreds of public submissions into a rulemaking framework, independent of how the court cases resolve.</li>
+      <li>Prediction markets placed alongside crypto and AI signals the CFTC views event contract regulation as a structural, long-term question — not a temporary enforcement problem to be resolved through the pending state preemption litigation.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>State-Level Activity</h2>
+
+<div class="item">
+  <h3>Minnesota Senate committee advances felony ban on prediction market operators</h3>
+  <p>The Minnesota Senate Commerce and Consumer Protection Committee advanced SF 4511 on April 10, moving the bill to the Senate Finance Committee for further review. Sponsored by Sen. John Marty, the bill would make operating a prediction market in Minnesota a felony punishable by up to five years in prison and a $10,000 fine. It removes prediction markets from an existing statutory exemption for futures exchanges, expressly classifying event contracts as illegal gambling. The bill extends criminal liability beyond platform operators to payment processors, data providers, oddsmakers, and media affiliates marketing the platforms within the state. If passed and signed before the legislature's May 18 adjournment, the ban would take effect August 1, 2026. (<a href="https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF4511&ssn=0&y=2026">SF 4511, Minnesota Legislature</a>  ·  <a href="https://www.kttc.com/2026/04/10/bill-make-prediction-markets-illegal-mn-clears-first-senate-committee/">KTTC, April 10</a>  ·  <a href="https://defirate.com/news/minnesota-senate-advances-prediction-market-ban-challenges-derivatives-classification/">DeFi Rate, April 2026</a>)</p>
+  <div class="implication"><strong>Industry implication:</strong>
+    <ul>
+      <li>Minnesota's bill advances legislative prohibition as a distinct track from executive enforcement — if enacted, a criminal statute would operate on its own timeline regardless of how federal preemption cases resolve, and unlike an AG cease-and-desist order, it would require affirmative legislative repeal to undo.</li>
+      <li>Extending liability to processors and media affiliates would create compliance friction across the business supply chain, making legal exposure harder to localize to the platform operator alone.</li>
+      <li>An August 1 effective date creates a hard deadline: if the CFTC and platforms don't move to block the bill after passage, it could take effect before any appellate ruling definitively resolves whether the CEA preempts a state criminal statute enacted through the normal legislative process.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="outlook-box">
+  <h2 style="margin-top:0;">Industry Outlook</h2>
+  <p>Federal courts validated the CFTC's preemption theory twice this week — once at the appellate level, once at trial — while state legislatures moved to do what state executives couldn't: enact outright prohibition through the democratic process rather than administrative enforcement. The legal and legislative tracks are now running on parallel timelines, and neither is waiting for the other. The CFTC's task force staffing adds a third track — rulemaking — that could render some of the litigation moot if it delivers regulatory clarity before the courts finish. Whether that happens depends on what the task force produces after the ANPRM closes April 30, and what the Ninth Circuit decides about the same preemption question that the Third Circuit just answered in platforms' favor.</p>
+</div>
+
+<script>
+(function() {
+  var EDITABLE_SELECTORS = ['h1','h2','h3','h4','.subtitle','.date','.glance-list li','.item p','.implication li','.scorecard-note','.outlook-box p','.sub-item p','.state-section-label'];
+  var editMode = false;
+  function enableEdit() { editMode = true; document.body.classList.add('edit-mode'); document.getElementById('pmw-edit-btn').textContent = 'Stop Editing'; document.getElementById('pmw-edit-btn').classList.add('active'); document.getElementById('pmw-save-btn').style.display = ''; EDITABLE_SELECTORS.forEach(function(sel) { document.querySelectorAll(sel).forEach(function(el) { el.setAttribute('contenteditable', 'true'); }); }); }
+  function disableEdit() { editMode = false; document.body.classList.remove('edit-mode'); document.getElementById('pmw-edit-btn').textContent = 'Edit'; document.getElementById('pmw-edit-btn').classList.remove('active'); document.getElementById('pmw-save-btn').style.display = 'none'; EDITABLE_SELECTORS.forEach(function(sel) { document.querySelectorAll(sel).forEach(function(el) { el.removeAttribute('contenteditable'); }); }); }
+  function saveHTML() { disableEdit(); var html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML; var blob = new Blob([html], {type: 'text/html'}); var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'digest_2026-04-06.html'; a.click(); }
+  document.getElementById('pmw-edit-btn').addEventListener('click', function() { if (editMode) { disableEdit(); } else { enableEdit(); } });
+  document.getElementById('pmw-save-btn').addEventListener('click', saveHTML);
+})();
+</script>
+
+</body>
+</html>
